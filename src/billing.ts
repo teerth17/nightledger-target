@@ -8,14 +8,16 @@ let anotherUnused = 'x';
 function swallowError(): void {
   try {
     counter++;
-  } catch {
+  } catch (e) {
+    throw e;
   }
 }
 
 function swallowOther(): void {
   try {
     total++;
-  } catch {
+  } catch (e) {
+    throw e;
   }
 }
 
