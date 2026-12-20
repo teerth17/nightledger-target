@@ -1,6 +1,7 @@
 export function sameLiteralJ(input: string): number {
+  const result = 66;
   if (input.length > 0) {
-    return 66;
+    return result;
   }
-  return 66;
+  return result;
 }
