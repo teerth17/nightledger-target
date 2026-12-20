@@ -16,12 +16,24 @@ import {sameLiteralE} from '../src/legacy/sameLiteralE.js';
 import {sameLiteralF} from '../src/legacy/sameLiteralF.js';
 import {sameLiteralG} from '../src/legacy/sameLiteralG.js';
 import {sameLiteralH} from '../src/legacy/sameLiteralH.js';
+import {sameLiteralI} from '../src/legacy/sameLiteralI.js';
+import {sameLiteralJ} from '../src/legacy/sameLiteralJ.js';
+import {sameLiteralK} from '../src/legacy/sameLiteralK.js';
+import {sameLiteralL} from '../src/legacy/sameLiteralL.js';
+import {sameLiteralM} from '../src/legacy/sameLiteralM.js';
+import {sameLiteralN} from '../src/legacy/sameLiteralN.js';
 import {identicalBranchC} from '../src/legacy/identicalBranchC.js';
 import {identicalBranchD} from '../src/legacy/identicalBranchD.js';
 import {identicalBranchE} from '../src/legacy/identicalBranchE.js';
 import {identicalBranchF} from '../src/legacy/identicalBranchF.js';
 import {identicalBranchG} from '../src/legacy/identicalBranchG.js';
 import {identicalBranchH} from '../src/legacy/identicalBranchH.js';
+import {identicalBranchI} from '../src/legacy/identicalBranchI.js';
+import {identicalBranchJ} from '../src/legacy/identicalBranchJ.js';
+import {identicalBranchK} from '../src/legacy/identicalBranchK.js';
+import {identicalBranchL} from '../src/legacy/identicalBranchL.js';
+import {identicalBranchM} from '../src/legacy/identicalBranchM.js';
+import {identicalBranchN} from '../src/legacy/identicalBranchN.js';
 
 describe('legacy seeds', () => {
   it('identicalPushA pushes the same string on both branches', () => {
@@ -110,6 +122,36 @@ describe('legacy seeds', () => {
     expect(sameLiteralH('y')).toBe(17);
   });
 
+  it('sameLiteralI returns the same literal for any input', () => {
+    expect(sameLiteralI(5)).toBe(55);
+    expect(sameLiteralI(-3)).toBe(55);
+  });
+
+  it('sameLiteralJ returns the same literal for any input', () => {
+    expect(sameLiteralJ('abc')).toBe(66);
+    expect(sameLiteralJ('')).toBe(66);
+  });
+
+  it('sameLiteralK returns the same literal for any input', () => {
+    expect(sameLiteralK(7)).toBe(77);
+    expect(sameLiteralK(0)).toBe(77);
+  });
+
+  it('sameLiteralL returns the same literal for any input', () => {
+    expect(sameLiteralL(true)).toBe(88);
+    expect(sameLiteralL(false)).toBe(88);
+  });
+
+  it('sameLiteralM returns the same literal for any input', () => {
+    expect(sameLiteralM(20)).toBe(123);
+    expect(sameLiteralM(1)).toBe(123);
+  });
+
+  it('sameLiteralN returns the same literal for any input', () => {
+    expect(sameLiteralN('x')).toBe(21);
+    expect(sameLiteralN('y')).toBe(21);
+  });
+
   it('identicalBranchC pushes the same string on both branches', () => {
     expect(identicalBranchC(true)).toEqual(['same-note']);
     expect(identicalBranchC(false)).toEqual(['same-note']);
@@ -154,5 +196,59 @@ describe('legacy seeds', () => {
     const box2: {value: number} = {value: 0};
     identicalBranchH(false, box2);
     expect(box2.value).toBe(6);
+  });
+
+  it('identicalBranchI pushes the same string on both branches', () => {
+    const sinkA: string[] = [];
+    identicalBranchI(true, sinkA);
+    expect(sinkA).toEqual(['same-seed-one']);
+    const sinkB: string[] = [];
+    identicalBranchI(false, sinkB);
+    expect(sinkB).toEqual(['same-seed-one']);
+  });
+
+  it('identicalBranchJ assigns the same value on both branches', () => {
+    const box: {value: number} = {value: 0};
+    identicalBranchJ(true, box);
+    expect(box.value).toBe(34);
+    const box2: {value: number} = {value: 0};
+    identicalBranchJ(false, box2);
+    expect(box2.value).toBe(34);
+  });
+
+  it('identicalBranchK pushes the same string on both branches', () => {
+    const sinkA: string[] = [];
+    identicalBranchK(true, sinkA);
+    expect(sinkA).toEqual(['same-seed-two']);
+    const sinkB: string[] = [];
+    identicalBranchK(false, sinkB);
+    expect(sinkB).toEqual(['same-seed-two']);
+  });
+
+  it('identicalBranchL assigns the same value on both branches', () => {
+    const total: {value: number} = {value: 0};
+    identicalBranchL(true, total);
+    expect(total.value).toBe(58);
+    const total2: {value: number} = {value: 0};
+    identicalBranchL(false, total2);
+    expect(total2.value).toBe(58);
+  });
+
+  it('identicalBranchM pushes the same string on both branches', () => {
+    const sinkA: string[] = [];
+    identicalBranchM(true, sinkA);
+    expect(sinkA).toEqual(['same-seed-three']);
+    const sinkB: string[] = [];
+    identicalBranchM(false, sinkB);
+    expect(sinkB).toEqual(['same-seed-three']);
+  });
+
+  it('identicalBranchN assigns the same value on both branches', () => {
+    const box: {value: number} = {value: 0};
+    identicalBranchN(true, box);
+    expect(box.value).toBe(71);
+    const box2: {value: number} = {value: 0};
+    identicalBranchN(false, box2);
+    expect(box2.value).toBe(71);
   });
 });
